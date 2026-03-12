@@ -1,0 +1,28 @@
+name: Run AI Factory
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  run-ai:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install libraries
+        run: |
+          pip install moviepy
+          pip install gtts
+          pip install pillow
+
+      - name: Run AI script
+        run: python ai_tiktok_factory.py
